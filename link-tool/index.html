@@ -37,14 +37,15 @@
         <div id="qr-result" class="result"></div>
         <button id="qr-save-button" type="button" disabled>QR코드 PNG 저장</button>
       </article>
-      <article class="card">
+      <article class="card wide">
         <h2>바코드</h2>
-        <div id="barcode-result" class="result">다음 단계에서 만들어요.</div>
+        <div id="barcode-result" class="result" role="status"></div>
         <button id="barcode-save-button" type="button" disabled>바코드 PNG 저장</button>
       </article>
     </section>
   </main>
   <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

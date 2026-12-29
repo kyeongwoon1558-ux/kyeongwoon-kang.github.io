@@ -10,6 +10,8 @@ const copyButton = document.querySelector("#copy-button");
 const copyStatus = document.querySelector("#copy-status");
 const qrResult = document.querySelector("#qr-result");
 const qrSaveButton = document.querySelector("#qr-save-button");
+const barcodeResult = document.querySelector("#barcode-result");
+const barcodeSaveButton = document.querySelector("#barcode-save-button");
 
 const QR_SIZE = 240;
 const QR_MARGIN = 48; // QR코드 둘레가 하얗게 비어 있어야 잘 읽힌다
@@ -125,6 +127,8 @@ async function makeShortLink(href) {
   copyButton.disabled = true;
   copyStatus.textContent = "";
   shortResult.textContent = "짧은 링크를 만들고 있어요…";
+  barcodeSaveButton.disabled = true;
+  barcodeResult.textContent = "짧은 링크가 나오면 만들어요…";
 
   try {
     const shortUrl = await getShortLink(href);
@@ -137,9 +141,11 @@ async function makeShortLink(href) {
     link.rel = "noopener";
     shortResult.replaceChildren(link);
     copyButton.disabled = false;
+    makeBarcode(shortUrl);
   } catch (error) {
     if (href !== currentHref) return;
     shortResult.textContent = error.message;
+    barcodeResult.textContent = "짧은 링크를 만들지 못해서 바코드도 만들 수 없어요.";
   }
 }
 
@@ -194,6 +200,30 @@ function makeQr(href) {
   qrSaveButton.disabled = false;
 }
 
+// 바코드를 만든다. 긴 주소는 바코드가 너무 길어져서 짧은 링크를 담는다.
+function makeBarcode(shortUrl) {
+  if (typeof JsBarcode === "undefined") {
+    barcodeResult.textContent =
+      "바코드 도구를 아직 불러오지 못했어요. 잠시 뒤 다시 눌러 보고, 그래도 안 되면 인터넷 연결을 확인하고 페이지를 새로 열어 주세요.";
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  JsBarcode(canvas, shortUrl, {
+    format: "CODE128",
+    margin: 20, // 둘레가 하얗게 비어 있어야 잘 읽힌다
+    fontSize: 36, // 휴대폰에서 줄어들어도 글자가 보이게 한다
+  });
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "짧은 링크가 담긴 바코드");
+  barcodeResult.replaceChildren(canvas);
+  barcodeSaveButton.disabled = false;
+}
+
+barcodeSaveButton.addEventListener("click", () => {
+  savePng(barcodeResult.querySelector("canvas"), "barcode.png");
+});
+
 // 그림을 PNG 파일로 내려받는다.
 function savePng(canvas, fileName) {
   const link = document.createElement("a");
@@ -224,10 +254,9 @@ form.addEventListener("submit", (event) => {
   }
 
   clearError();
-  // 다음 단계에서 바코드도 만든다.
   statusText.textContent = "확인한 주소: " + shorten(input.value.trim());
   results.hidden = false;
   currentHref = link.href;
   makeQr(link.href);
-  makeShortLink(link.href);
+  makeShortLink(link.href); // 짧은 링크가 나오면 바코드도 만든다
 });

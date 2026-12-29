@@ -107,7 +107,7 @@ button:focus-visible {
 
 #results {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -121,6 +121,11 @@ button:focus-visible {
   border-radius: 8px;
 }
 
+/* 바코드는 옆으로 길어서 한 줄을 다 쓴다. 너무 줄이면 읽히지 않는다 */
+.wide {
+  grid-column: 1 / -1;
+}
+
 .result {
   flex: 1;
 }
@@ -129,9 +134,9 @@ button:focus-visible {
   margin: 0;
 }
 
-/* QR코드가 칸보다 크면 칸에 맞게 줄인다 */
-#qr-result img,
-#qr-result canvas {
+/* 그림이 칸보다 크면 칸에 맞게 줄인다 */
+.result img,
+.result canvas {
   max-width: 100%;
   height: auto;
 }
