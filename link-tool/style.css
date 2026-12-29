@@ -125,6 +125,13 @@ button:focus-visible {
   flex: 1;
 }
 
+/* QR코드가 칸보다 크면 칸에 맞게 줄인다 */
+#qr-result img,
+#qr-result canvas {
+  max-width: 100%;
+  height: auto;
+}
+
 @media (max-width: 700px) {
   .input-row {
     flex-direction: column;
