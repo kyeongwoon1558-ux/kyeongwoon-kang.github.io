@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="링크 하나로 짧은 링크, QR코드, 바코드를 만들어요.">
+  <meta name="theme-color" content="#0b4a3f">
+  <title>링크 도구</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="top">
+      <h1>링크 도구</h1>
+      <p class="intro">링크 하나로 짧은 링크, QR코드, 바코드를 만들어요.</p>
+
+      <!-- novalidate: 브라우저 기본 안내 대신 app.js의 쉬운 안내를 보여 준다 -->
+      <form id="link-form" novalidate>
+        <label for="link-input">링크 주소</label>
+        <p id="link-hint" class="hint">http:// 또는 https:// 로 시작하는 주소를 넣어 주세요. 짧은 링크를 만들려고 주소를 is.gd 사이트에 보내요.</p>
+        <div class="input-row">
+          <input id="link-input" type="url" inputmode="url" autocomplete="off"
+                 placeholder="https://example.com" aria-describedby="link-hint link-error">
+          <button type="submit">만들기</button>
+        </div>
+        <p id="link-error" class="error" role="alert"></p>
+      </form>
+    </div>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section id="results" aria-label="결과" hidden>
+      <article class="card">
+        <h2>짧은 링크</h2>
+        <div id="short-result" class="result" role="status"></div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+        <button id="copy-button" type="button" disabled>복사</button>
+      </article>
+      <article class="card qr-card">
+        <h2>QR코드</h2>
+        <div id="qr-result" class="result"></div>
+        <button id="qr-save-button" type="button" disabled>QR코드 PNG 저장</button>
+      </article>
+      <article class="card">
+        <h2>바코드</h2>
+        <div id="barcode-result" class="result" role="status"></div>
+        <button id="barcode-save-button" type="button" disabled>바코드 PNG 저장</button>
+      </article>
+    </section>
+  </main>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
