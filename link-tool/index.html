@@ -14,7 +14,7 @@
     <!-- novalidate: 브라우저 기본 안내 대신 app.js의 쉬운 안내를 보여 준다 -->
     <form id="link-form" novalidate>
       <label for="link-input">링크 주소</label>
-      <p id="link-hint" class="hint">http:// 또는 https:// 로 시작하는 주소를 넣어 주세요.</p>
+      <p id="link-hint" class="hint">http:// 또는 https:// 로 시작하는 주소를 넣어 주세요. 짧은 링크를 만들려고 주소를 is.gd 사이트에 보내요.</p>
       <div class="input-row">
         <input id="link-input" type="url" inputmode="url" autocomplete="off"
                placeholder="https://example.com" aria-describedby="link-hint link-error">
@@ -28,7 +28,8 @@
     <section id="results" aria-label="결과" hidden>
       <article class="card">
         <h2>짧은 링크</h2>
-        <div id="short-result" class="result">다음 단계에서 만들어요.</div>
+        <div id="short-result" class="result" role="status"></div>
+        <p id="copy-status" class="copy-status" role="status"></p>
         <button id="copy-button" type="button" disabled>복사</button>
       </article>
       <article class="card">
