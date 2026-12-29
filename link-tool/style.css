@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+/* hidden 속성이 display: grid보다 먼저 적용되게 한다 */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+label {
+  font-weight: bold;
+}
+
+.hint {
+  margin: 0 0 8px;
+  color: #444444;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+button {
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 2px solid #595959;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  color: inherit;
+}
+
+input::placeholder {
+  color: #666666;
+  opacity: 1;
+}
+
+input[aria-invalid="true"] {
+  border-color: #b00020;
+}
+
+button {
+  border-color: #0b4fb3;
+  background: #0b4fb3;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: #083a85;
+}
+
+button:disabled {
+  border-color: #8c8c8c;
+  background: #eeeeee;
+  color: #555555;
+  cursor: not-allowed;
+}
+
+/* 키보드로 이동할 때 지금 위치를 보여 준다 */
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #b00020;
+  font-weight: bold;
+}
+
+#results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid #8c8c8c;
+  border-radius: 8px;
+}
+
+.result {
+  flex: 1;
+}
+
+@media (max-width: 700px) {
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row input {
+    flex: none;
+  }
+
+  #results {
+    grid-template-columns: 1fr;
+  }
+}
